@@ -1,5 +1,6 @@
 /* HAN: internetsiz açılış. Yeni sürüm yüklersen sayıyı artır. */
-var CACHE = 'han-4';
+/* index.html içindeki SURUM ile aynı olmalı */
+var CACHE = 'han-5';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     /* ?v= eski kopyanın tarayıcı önbelleğinden gelmesini önler; okurken ignoreSearch var */
@@ -15,6 +16,8 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  /* Sürüm kontrolü saklanan kopyaya takılmadan ağa gitsin */
+  if (e.request.url.indexOf('taze=') > -1) return;
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (r) {
     return r || fetch(e.request);
   }));
