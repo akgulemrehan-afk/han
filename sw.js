@@ -1,5 +1,5 @@
 /* HAN: internetsiz açılış. Yeni sürüm yüklersen sayıyı artır. */
-var CACHE = 'han-2';
+var CACHE = 'han-3';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     /* ?v= eski kopyanın tarayıcı önbelleğinden gelmesini önler; okurken ignoreSearch var */
