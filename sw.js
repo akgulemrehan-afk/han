@@ -1,8 +1,9 @@
 /* HAN: internetsiz açılış. Yeni sürüm yüklersen sayıyı artır. */
-var CACHE = 'han-1';
+var CACHE = 'han-2';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return c.addAll(['./', 'index.html', 'icon.png']);
+    /* ?v= eski kopyanın tarayıcı önbelleğinden gelmesini önler; okurken ignoreSearch var */
+    return c.addAll(['./', 'index.html', 'icon.png'].map(function (u) { return u + '?v=' + CACHE; }));
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
